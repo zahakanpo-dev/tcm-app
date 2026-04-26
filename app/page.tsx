@@ -1,65 +1,56 @@
+import Link from "next/link";
 import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <div className="space-y-8">
+      <section className="text-center pt-4 pb-2">
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/illust/hero_pharmacist.png"
+          alt="中医学のイラスト"
+          width={520}
+          height={368}
           priority
+          className="mx-auto w-full max-w-md h-auto"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink">
+          漢方の視点で見る
+          <br />
+          体質タイプ診断
+        </h1>
+        <p className="mt-3 text-muted leading-relaxed">
+          五臓（肝・心・脾・肺・腎）と気血津液の <span className="font-semibold text-clay">13 軸</span> でセルフチェック。
+          <br />
+          体質タイプ・食養生・生活養生・ツボ・参考漢方まで、結果は一画面で。
+        </p>
+      </section>
+
+      <section className="rounded-2xl border border-sand-400 bg-paper p-6 shadow-sm">
+        <h2 className="font-semibold text-ink mb-3">診断について</h2>
+        <ul className="text-sm text-warm leading-relaxed space-y-1.5">
+          <li>・全 50 問のリッカート 5 段階（所要 5〜10 分）</li>
+          <li>・回答はあなたのブラウザ内のみに保存（サーバー送信なし）</li>
+          <li>・結果に応じて、季節に合わせた具体レシピ 3 食もご提案</li>
+        </ul>
+      </section>
+
+      <section className="rounded-2xl border border-warn bg-warn-soft p-5 text-sm text-warn-text leading-relaxed">
+        <p className="font-semibold mb-1">ご利用前に</p>
+        <p>
+          本診断は中医学の概念に基づく<strong>一般的なセルフチェック</strong>であり、
+          医学的な診断・治療ではありません。気になる症状がある場合や治療中の方は、
+          必ず医師・薬剤師・鍼灸師にご相談のうえご利用ください。
+        </p>
+      </section>
+
+      <div className="flex justify-center pt-2">
+        <Link
+          href="/diagnose"
+          className="inline-flex items-center justify-center rounded-full bg-clay px-8 py-3 text-paper font-semibold shadow hover:bg-clay-700 transition"
+        >
+          診断を始める →
+        </Link>
+      </div>
     </div>
   );
 }
